@@ -153,6 +153,7 @@
     $("toollist").innerHTML = p.tools.map(function(t){ return "<tr><td><code>" + esc(t[0]) + "</code></td><td>" + esc(t[1]) + "</td><td>" + esc(t[2]) + "</td></tr>"; }).join("");
     document.querySelectorAll("code.u2").forEach(function(c){ c.textContent = url() + "?tools=" + p.tools.slice(0, 2).map(function(t){ return t[0]; }).join(","); });
     $("devonly").hidden = cur !== "developers";
+    document.querySelectorAll('#dtoc a[href="#no-account"], #dtoc a[href="#api-key"]').forEach(function(a){ (a.closest("li") || a).hidden = cur !== "developers"; });
     $("open").href = p.open;
     $("who").textContent = p.who;
     $("can").textContent = p.can;
