@@ -24,7 +24,7 @@ body:
       options:
         - label: The model never approves an order or moves money in this proposal.
           required: true
-        - label: It works in test mode only; nothing here needs live money.
+        - label: It adds no live payment key or live-money switch.
           required: true
         - label: A contract change, if any, starts as a pull request to `@foyu/schemas` in FOYU-POC.
   - type: textarea

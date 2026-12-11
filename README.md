@@ -4,7 +4,6 @@
 
 <p align="center">
   <a href="https://github.com/FOYUAgenticCommerceStack/Landing-Page-3/actions/workflows/site-check.yml"><img src="https://github.com/FOYUAgenticCommerceStack/Landing-Page-3/actions/workflows/site-check.yml/badge.svg" alt="site-check"></a>
-  <img src="https://img.shields.io/badge/status-preview%20%C2%B7%20test%20mode-004466" alt="Status: preview, test mode">
   <img src="https://img.shields.io/badge/hosted%20on-Netlify-5A358C" alt="Hosted on Netlify">
   <img src="https://img.shields.io/badge/build%20step-none-8A67C2" alt="No build step">
 </p>
@@ -29,7 +28,7 @@
 | [`index.html`](index.html) | The site: Consumer, Merchant, Partner and Developer pages |
 | [`docs/`](docs) | Developer docs at [foyu.ai/docs](https://foyu.ai/docs), [/docs/mcp](https://foyu.ai/docs/mcp) and [/docs/api](https://foyu.ai/docs/api) |
 | [`business/`](business), `privacy.html`, `terms.html`, `cookies.html` | Policies for shoppers and for businesses |
-| [`demo/`](demo) | Public demo pages, such as the test-mode demo store |
+| [`demo/`](demo) | Public demo pages, such as the demo store |
 | [`gallery.html`](gallery.html) | Review gallery of the mockups |
 | [`brand/`](brand), [`media/`](media) | Logos, favicons, icons, Pip, films, posters and product photos |
 | [`llms.txt`](llms.txt), [`.well-known/`](.well-known) | Notes for AI agents and well-known files |
@@ -45,7 +44,7 @@ flowchart LR
   N -- "proxy" --> M["MCP servers<br/>/mcp · /merchants/mcp · /partners/mcp · /developers/mcp"]
 ```
 
-`netlify.toml` proxies only to FOYU hosts. FOYU is a preview in test mode: no real money moves.
+`netlify.toml` proxies only to FOYU hosts.
 
 ## Run it locally
 

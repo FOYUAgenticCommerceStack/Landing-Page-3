@@ -7,5 +7,3 @@
 | Call the FOYU API | [foyu.ai/docs/api](https://foyu.ai/docs/api) |
 | Report a bug or ask for a feature in the site | [Open an issue](https://github.com/FOYUAgenticCommerceStack/Landing-Page-3/issues/new/choose) |
 | Report a security problem | Privately, as described in [SECURITY.md](SECURITY.md); never in an issue |
-
-FOYU is a preview in test mode: no real money moves.

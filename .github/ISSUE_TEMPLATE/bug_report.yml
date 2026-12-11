@@ -37,7 +37,7 @@ body:
       options:
         - Local copy
         - CI
-        - Test-mode deployment
+        - Hosted deployment (foyu.ai or Render)
         - foyu.ai
     validations:
       required: true

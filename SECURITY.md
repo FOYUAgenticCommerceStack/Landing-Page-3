@@ -12,5 +12,3 @@ Include what you found, the steps to reproduce it, what an attacker would gain, 
 ## Scope
 
 This repository holds the static foyu.ai site and its Netlify settings. It holds no keys or secrets, and none may be added. Problems in foyu.ai, the FOYU apps or the MCP servers are welcome through the same private channel.
-
-FOYU is a preview in test mode: no real money moves.

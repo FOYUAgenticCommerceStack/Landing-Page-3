@@ -14,7 +14,7 @@ Issues and pull requests from anyone are welcome. Everything here is proprietary
 
 These are not style preferences. A pull request that breaks one is not merged.
 
-1. No page claims live money: FOYU is a preview in test mode.
+1. No page claims a feature or a payment flow that is not live on foyu.ai.
 2. `netlify.toml` proxies only to FOYU hosts and keeps its security headers.
 3. Every local link must resolve to a file or a redirect.
 4. Copy is checked with the `foyu-claim-guard` skill: never claim something that is not built or not live.
@@ -26,7 +26,7 @@ These are not style preferences. A pull request that breaks one is not merged.
 2. Make the change with its tests. Fix the cause, not the test: never skip or weaken a test to get green.
 3. Run `node scripts/check-site.mjs` and fix what it reports.
 4. Open a pull request. The template asks what changed, how you tested it and which guardrails you checked.
-5. CI must be green and a code owner (see [`.github/CODEOWNERS`](.github/CODEOWNERS)) must approve, unless the owner has delegated merging of test-mode changes.
+5. CI must be green and a code owner (see [`.github/CODEOWNERS`](.github/CODEOWNERS)) must approve, unless the owner has delegated merging.
 6. Squash-merge with a clear title. Every merge to `main` deploys to foyu.ai through Netlify; pull requests get a preview link.
 
 ## Commit messages and pull request titles

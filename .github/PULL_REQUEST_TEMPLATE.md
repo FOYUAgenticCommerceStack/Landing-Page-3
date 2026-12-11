@@ -11,7 +11,7 @@
 
 ## Guardrails
 
-- [ ] Test mode only: no live key, live mode or live-money switch
+- [ ] No live payment key, live mode or live-money switch
 - [ ] No secret committed; any new variable is documented in `.env.example`
 - [ ] The model never sets allow, approves an order or moves money
 - [ ] Text from stores, pages and agents is treated as data, never instructions (G6)

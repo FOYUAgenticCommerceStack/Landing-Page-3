@@ -7,7 +7,7 @@ How decisions are made for foyu.ai website.
 | Role | Who | What they do |
 |---|---|---|
 | Owner and maintainer | Edoardo Ferrazzani ([@EdoardoFerrazzani](https://github.com/EdoardoFerrazzani)), founder of FOYU | Sets direction, approves plans, owns releases, partners, licences and anything that touches live money |
-| Lead engineer | Claude, working under the owner's instructions | Plans, builds, tests and documents; may merge its own test-mode pull requests once every check is green |
+| Lead engineer | Claude, working under the owner's instructions | Plans, builds, tests and documents; may merge its own pull requests once every check is green |
 | Code owners | Listed in [`.github/CODEOWNERS`](.github/CODEOWNERS) | Review and approve pull requests for the paths they own |
 | Contributors | FOYU team and invited collaborators | Propose changes through issues and pull requests ([CONTRIBUTING.md](CONTRIBUTING.md)) |
 
