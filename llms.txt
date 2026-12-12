@@ -28,17 +28,6 @@ Each MCP server uses OAuth 2.1; the person signs in with a passkey. Server cards
 - [FOYU for developers](https://foyu.ai/developers): the Agentic Dev Platform
 - [Docs overview](https://foyu.ai/docs)
 
-## Answers (one question per page, direct answer first)
-
-- [What is agentic commerce?](https://foyu.ai/learn/what-is-agentic-commerce)
-- [How can an AI shopping agent buy safely?](https://foyu.ai/learn/how-shopping-agents-buy-safely)
-- [How do merchants sell to AI shopping agents?](https://foyu.ai/learn/sell-to-ai-shopping-agents)
-- [How can banks, telcos and platforms offer a shopping agent?](https://foyu.ai/learn/agentic-commerce-for-banks-and-platforms)
-- [How do I connect an AI assistant to shop with MCP?](https://foyu.ai/learn/connect-an-ai-assistant-with-mcp)
-- [Ways to let an AI agent shop for you, compared](https://foyu.ai/learn/compare)
-- [About FOYU: what it is and the rules it never breaks](https://foyu.ai/about)
-- [Machine-readable list of FOYU's APIs and MCP servers (RFC 9727)](https://foyu.ai/.well-known/api-catalog)
-
 ## Join
 
 People join from each page (Join Now). The apps are at https://foyu.ai/app, /merchants/app/, /partners/app/ and /developers/app/; they need sign-in, so agents should use the MCP servers above.

@@ -1270,7 +1270,7 @@ const LEGAL_BASE='';
 function fbotHTML(){const b=LEGAL_BASE+(st.a==='con'?'':'/business');return `<span class="cp">© 2026</span><nav aria-label="Legal"><a href="${b}/privacy">Privacy Policy</a><a href="${b}/cookies">Cookie Policy</a><a href="${b}/terms">Terms</a></nav><span class="wm fbwm" role="img" aria-label="Wordmark"></span>`}
 /* Business footer mirrors the header menus: same four headings, links taken from D.NAV */
 // Plain links every audience shares: crawlers read them as the site's main sections (sitelinks).
-const START_COL='<div><b>Start here</b><a href="/learn">Learn</a><a href="/about">About FOYU</a><a href="/docs">Docs</a><a href="/docs/mcp">MCP servers</a><a href="/docs/api">API reference</a><a href="/app/signin">Sign in</a></div>';
+const START_COL='<div><b>Start here</b><a href="/docs">Docs</a><a href="/docs/mcp">MCP servers</a><a href="/docs/api">API reference</a><a href="/app/signin">Sign in</a></div>';
 function bizFootHTML(){const F={Products:M=>M.groups.map(g=>g[3]).filter(Boolean),Solutions:M=>M.groups[0][1],Developers:M=>M.groups.slice(0,2).flatMap(g=>g[1]),Resources:M=>M.groups.flatMap(g=>g[1])};
  return D.NAV.filter(M=>!M.link&&F[M.t]).map(M=>`<div><b>${esc(M.t)}</b>${F[M.t](M).map(([n,s,a,h])=>`<a ${linkAttrs(a,h)}>${esc(n)}</a>`).join('')}</div>`).join('')}
 function consumerMenu(){const on=st.a==='con';document.querySelectorAll('.cml').forEach(e=>e.hidden=!on);
