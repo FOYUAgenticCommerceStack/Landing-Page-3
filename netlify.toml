@@ -284,82 +284,82 @@
 
 [[redirects]]
   from = "/merchants/how-it-works"
-  to = "/merchants/index.html"
+  to = "/merchants.html"
   status = 200
 
 [[redirects]]
   from = "/merchants/why-sell-to-agents"
-  to = "/merchants/index.html"
+  to = "/merchants.html"
   status = 200
 
 [[redirects]]
   from = "/merchants/agentic-mini-store"
-  to = "/merchants/index.html"
+  to = "/merchants.html"
   status = 200
 
 [[redirects]]
   from = "/merchants/faq"
-  to = "/merchants/index.html"
+  to = "/merchants.html"
   status = 200
 
 [[redirects]]
   from = "/merchants/join"
-  to = "/merchants/index.html"
+  to = "/merchants.html"
   status = 200
 
 [[redirects]]
   from = "/partners/how-it-works"
-  to = "/partners/index.html"
+  to = "/partners.html"
   status = 200
 
 [[redirects]]
   from = "/partners/keep-your-customers"
-  to = "/partners/index.html"
+  to = "/partners.html"
   status = 200
 
 [[redirects]]
   from = "/partners/agentic-mini-program"
-  to = "/partners/index.html"
+  to = "/partners.html"
   status = 200
 
 [[redirects]]
   from = "/partners/faq"
-  to = "/partners/index.html"
+  to = "/partners.html"
   status = 200
 
 [[redirects]]
   from = "/partners/contact"
-  to = "/partners/index.html"
+  to = "/partners.html"
   status = 200
 
 [[redirects]]
   from = "/developers/how-it-works"
-  to = "/developers/index.html"
+  to = "/developers.html"
   status = 200
 
 [[redirects]]
   from = "/developers/why-build"
-  to = "/developers/index.html"
+  to = "/developers.html"
   status = 200
 
 [[redirects]]
   from = "/developers/agentic-dev-platform"
-  to = "/developers/index.html"
+  to = "/developers.html"
   status = 200
 
 [[redirects]]
   from = "/developers/tools"
-  to = "/developers/index.html"
+  to = "/developers.html"
   status = 200
 
 [[redirects]]
   from = "/developers/faq"
-  to = "/developers/index.html"
+  to = "/developers.html"
   status = 200
 
 [[redirects]]
   from = "/developers/register-interest"
-  to = "/developers/index.html"
+  to = "/developers.html"
   status = 200
 
 # Earlier section addresses move permanently to the new ones, so shared links keep working.
@@ -627,18 +627,21 @@
 # Persona web addresses: each serves the one-page site, which opens that persona's hero.
 [[redirects]]
   from = "/merchants"
-  to = "/merchants/index.html"
+  to = "/merchants.html"
   status = 200
+  force = true
 
 [[redirects]]
   from = "/partners"
-  to = "/partners/index.html"
+  to = "/partners.html"
   status = 200
+  force = true
 
 [[redirects]]
   from = "/developers"
-  to = "/developers/index.html"
+  to = "/developers.html"
   status = 200
+  force = true
 
 # Singular spellings and campaign shortcuts forward to the main addresses.
 [[redirects]]
