@@ -1254,7 +1254,7 @@ function render(scroll,keepFocus){
  bindLinks(pg);bindTabs();bindForm();bindFilm();bindRot();bindStory();
  document.getElementById('ftag').innerHTML=st.a==='con'?'<span class="t1">The Shopping Agent</span> <span class="t2">on Your Side</span>':'<span class="t1">The Agentic Commerce Stack</span> <span class="t2">Powering your Business</span>';
  document.getElementById('fbot').innerHTML=fbotHTML();
- document.getElementById('fcols').innerHTML=bizFootHTML();
+ document.getElementById('fcols').innerHTML=bizFootHTML()+START_COL;
  bindLinks(document.querySelector('footer'));
  consumerMenu();
  document.documentElement.dataset.state=tok().slice(1);
@@ -1269,6 +1269,8 @@ const CUC=[['Discovery agent','#mocks:0'],['Right-size agent','#mocks:1'],['Spec
 const LEGAL_BASE='';
 function fbotHTML(){const b=LEGAL_BASE+(st.a==='con'?'':'/business');return `<span class="cp">© 2026</span><nav aria-label="Legal"><a href="${b}/privacy">Privacy Policy</a><a href="${b}/cookies">Cookie Policy</a><a href="${b}/terms">Terms</a></nav><span class="wm fbwm" role="img" aria-label="Wordmark"></span>`}
 /* Business footer mirrors the header menus: same four headings, links taken from D.NAV */
+// Plain links every audience shares: crawlers read them as the site's main sections (sitelinks).
+const START_COL='<div><b>Start here</b><a href="/docs">Docs</a><a href="/docs/mcp">MCP servers</a><a href="/docs/api">API reference</a><a href="/app/signin">Sign in</a></div>';
 function bizFootHTML(){const F={Products:M=>M.groups.map(g=>g[3]).filter(Boolean),Solutions:M=>M.groups[0][1],Developers:M=>M.groups.slice(0,2).flatMap(g=>g[1]),Resources:M=>M.groups.flatMap(g=>g[1])};
  return D.NAV.filter(M=>!M.link&&F[M.t]).map(M=>`<div><b>${esc(M.t)}</b>${F[M.t](M).map(([n,s,a,h])=>`<a ${linkAttrs(a,h)}>${esc(n)}</a>`).join('')}</div>`).join('')}
 function consumerMenu(){const on=st.a==='con';document.querySelectorAll('.cml').forEach(e=>e.hidden=!on);
@@ -1279,9 +1281,9 @@ function consumerMenu(){const on=st.a==='con';document.querySelectorAll('.cml').
  const uc=CUC.map(([n,h])=>`<a class="ucl" href="#mocks" data-aud="con" data-h="${h}">${esc(n)}</a>`).join('');
  if(cmode==='min'){nav.innerHTML=biz;document.getElementById('drawer').innerHTML=''}
  const yr='<span class="cp">© 2026</span>';
- document.getElementById('fcols').innerHTML=cmode==='min'
+ document.getElementById('fcols').innerHTML=(cmode==='min'
   ?`<div class="crow"><a href="#top" data-aud="mer" data-h="#top">For business</a></div>`
-  :`<div><b>Use cases</b>${CUC.map(([n,h])=>`<a href="#mocks" data-aud="con" data-h="${h}">${esc(n)}</a>`).join('')}</div><div><b>For business</b><a href="#top" data-aud="mer" data-h="#top">Merchants</a><a href="#top" data-aud="par" data-h="#top">Partners</a><a href="#top" data-aud="dev" data-h="#top">Developers</a></div>`;
+  :`<div><b>Use cases</b>${CUC.map(([n,h])=>`<a href="#mocks" data-aud="con" data-h="${h}">${esc(n)}</a>`).join('')}</div><div><b>For business</b><a href="#top" data-aud="mer" data-h="#top">Merchants</a><a href="#top" data-aud="par" data-h="#top">Partners</a><a href="#top" data-aud="dev" data-h="#top">Developers</a></div>`)+START_COL;
  bindLinks(document.querySelector('header.site'));bindLinks(document.querySelector('footer'))}
 /* ---------- zoom viewer ---------- */
 const Z=(()=>{const dlg=document.getElementById('zv'),stg=document.getElementById('zstage'),im=document.getElementById('zimg'),pct=document.getElementById('zpct');
