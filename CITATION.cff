@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you refer to the FOYU website or its docs, please cite them as below."
+title: "foyu.ai: the FOYU website and developer docs"
+date-released: "2026-12-12"
+abstract: "FOYU is the shopping agent on your side. foyu.ai has pages for shoppers, merchants, partners and developers, docs for FOYU's MCP servers and API, and notes for AI agents (llms.txt)."
+authors:
+  - name: "FOYU"
+    website: "https://foyu.ai"
+repository-code: "https://github.com/FOYUAgenticCommerceStack/foyu.ai"
+url: "https://foyu.ai"
+keywords: [agentic commerce, AI shopping agent, MCP, Agentic Mini-Store, Agentic Mini-Program]

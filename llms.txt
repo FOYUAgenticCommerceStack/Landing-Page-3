@@ -41,3 +41,11 @@ People join from each page (Join Now). The apps are at https://foyu.ai/app, /mer
 
 - [Full text of every page, with FAQs](https://foyu.ai/llms-full.txt)
 - [FOYU on GitHub](https://github.com/FOYUAgenticCommerceStack)
+
+## Code on GitHub (Apache 2.0)
+
+- [foyu-openapi](https://github.com/FOYUAgenticCommerceStack/foyu-openapi): the FOYU API in OpenAPI 3.1, refreshed daily
+- [foyu-typescript](https://github.com/FOYUAgenticCommerceStack/foyu-typescript) and [foyu-python](https://github.com/FOYUAgenticCommerceStack/foyu-python): API clients
+- [foyu-schemas](https://github.com/FOYUAgenticCommerceStack/foyu-schemas): data contracts (mandates, offers, manifests, canonical commerce model)
+- [foyu-agent-spec](https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec): rules for FOYU agents and a verifier for their signed run records
+- [foyu-examples](https://github.com/FOYUAgenticCommerceStack/foyu-examples): MCP setup and code samples
