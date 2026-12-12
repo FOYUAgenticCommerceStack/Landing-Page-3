@@ -1,0 +1,104 @@
+{
+ "linkset": [
+  {
+   "anchor": "https://foyu.ai/api/v1",
+   "service-desc": [
+    {
+     "href": "https://foyu.ai/api/v1/openapi.json",
+     "type": "application/vnd.oai.openapi+json"
+    }
+   ],
+   "service-doc": [
+    {
+     "href": "https://foyu.ai/docs/api",
+     "type": "text/html"
+    }
+   ],
+   "related": [
+    {
+     "href": "https://github.com/FOYUAgenticCommerceStack/foyu-openapi",
+     "type": "text/html",
+     "title": "OpenAPI description on GitHub (Apache 2.0)"
+    }
+   ]
+  },
+  {
+   "anchor": "https://foyu.ai/mcp",
+   "service-desc": [
+    {
+     "href": "https://foyu.ai/mcp/server-card",
+     "type": "application/json",
+     "title": "FOYU MCP server for shoppers: server card"
+    }
+   ],
+   "service-doc": [
+    {
+     "href": "https://foyu.ai/docs/mcp#shoppers",
+     "type": "text/html"
+    }
+   ]
+  },
+  {
+   "anchor": "https://foyu.ai/merchants/mcp",
+   "service-desc": [
+    {
+     "href": "https://foyu.ai/merchants/mcp/server-card",
+     "type": "application/json",
+     "title": "FOYU MCP server for merchants: server card"
+    }
+   ],
+   "service-doc": [
+    {
+     "href": "https://foyu.ai/docs/mcp#merchants",
+     "type": "text/html"
+    }
+   ]
+  },
+  {
+   "anchor": "https://foyu.ai/partners/mcp",
+   "service-desc": [
+    {
+     "href": "https://foyu.ai/partners/mcp/server-card",
+     "type": "application/json",
+     "title": "FOYU MCP server for partners: server card"
+    }
+   ],
+   "service-doc": [
+    {
+     "href": "https://foyu.ai/docs/mcp#partners",
+     "type": "text/html"
+    }
+   ]
+  },
+  {
+   "anchor": "https://foyu.ai/developers/mcp",
+   "service-desc": [
+    {
+     "href": "https://foyu.ai/developers/mcp/server-card",
+     "type": "application/json",
+     "title": "FOYU MCP server for developers: server card"
+    }
+   ],
+   "service-doc": [
+    {
+     "href": "https://foyu.ai/docs/mcp#developers",
+     "type": "text/html"
+    }
+   ]
+  },
+  {
+   "anchor": "https://foyu.ai/",
+   "describedby": [
+    {
+     "href": "https://foyu.ai/llms.txt",
+     "type": "text/plain",
+     "title": "Notes for AI agents"
+    },
+    {
+     "href": "https://foyu.ai/llms-full.txt",
+     "type": "text/plain"
+    }
+   ]
+  }
+ ]
+}

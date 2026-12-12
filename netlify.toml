@@ -31,6 +31,13 @@
     Content-Type = "text/plain; charset=utf-8"
     Cache-Control = "public, max-age=3600"
 
+# API catalog (RFC 9727): one machine-readable list of FOYU's API and MCP servers for agents.
+[[headers]]
+  for = "/.well-known/api-catalog"
+  [headers.values]
+    Content-Type = "application/linkset+json; profile=\"https://www.rfc-editor.org/info/rfc9727\""
+    Access-Control-Allow-Origin = "*"
+
 [[headers]]
   for = "/.well-known/mcp/*"
   [headers.values]
@@ -59,6 +66,7 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Link = "</.well-known/api-catalog>; rel=\"api-catalog\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
 
 [[headers]]
   for = "/site.webmanifest"
@@ -138,6 +146,20 @@
 [[redirects]]
   from = "/developers/mcp/server-card"
   to = "/.well-known/mcp/developers.json"
+  status = 200
+  force = true
+
+# Answer pages and About (built by scripts/build-learn.mjs). /learn is both learn.html and the learn/ folder,
+# so force the file: without this Netlify would 301 /learn to /learn/.
+[[redirects]]
+  from = "/learn"
+  to = "/learn.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
   status = 200
   force = true
 
