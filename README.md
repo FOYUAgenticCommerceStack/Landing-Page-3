@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/FOYUAgenticCommerceStack/Landing-Page-3/actions/workflows/site-check.yml"><img src="https://github.com/FOYUAgenticCommerceStack/Landing-Page-3/actions/workflows/site-check.yml/badge.svg" alt="site-check"></a>
+  <a href="https://github.com/FOYUAgenticCommerceStack/foyu.ai/actions/workflows/site-check.yml"><img src="https://github.com/FOYUAgenticCommerceStack/foyu.ai/actions/workflows/site-check.yml/badge.svg" alt="site-check"></a>
   <img src="https://img.shields.io/badge/hosted%20on-Netlify-5A358C" alt="Hosted on Netlify">
-  <img src="https://img.shields.io/badge/build%20step-none-8A67C2" alt="No build step">
+  <img src="https://img.shields.io/badge/crawler--ready-HTML-8A67C2" alt="Crawler-ready HTML">
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 
 # foyu.ai
 
-**The FOYU website and developer docs: static pages, published from this repository by Netlify, with the app and MCP addresses proxied to the FOYU app server.**
+**foyu.ai is the website of FOYU, the shopping agent on your side: pages for shoppers, merchants, partners and developers, plus developer docs, published from this repository by Netlify, with the app and MCP addresses proxied to the FOYU app server.**
 
 ## What is here
 
@@ -93,3 +93,14 @@ Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Nev
 ---
 
 <p align="center"><sub>Part of the <a href="https://github.com/FOYUAgenticCommerceStack">FOYU Agentic Commerce Stack</a></sub></p>
+
+## Related repositories
+
+| Repository | What it is |
+|---|---|
+| [foyu-openapi](https://github.com/FOYUAgenticCommerceStack/foyu-openapi) | The FOYU API in OpenAPI 3.1 |
+| [foyu-typescript](https://github.com/FOYUAgenticCommerceStack/foyu-typescript), [foyu-python](https://github.com/FOYUAgenticCommerceStack/foyu-python) | API clients |
+| [foyu-schemas](https://github.com/FOYUAgenticCommerceStack/foyu-schemas) | Data contracts |
+| [foyu-agent-spec](https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec) | Rules for FOYU agents and a run-record verifier |
+| [foyu-examples](https://github.com/FOYUAgenticCommerceStack/foyu-examples) | MCP setup and code samples |
+| [foyu-claude-plugin](https://github.com/FOYUAgenticCommerceStack/foyu-claude-plugin) | FOYU skills for Claude Code |
