@@ -40,7 +40,6 @@ const org = {
   slogan: "The Shopping Agent on Your Side",
   knowsAbout: ["Agentic commerce", "AI shopping agents", "Model Context Protocol", "Agent safety", "Payment mandates"],
   sameAs: ["https://github.com/FOYUAgenticCommerceStack"],
-  subjectOf: { "@type": "WebPage", url: `${SITE}/about` },
 };
 const website = { "@type": "WebSite", "@id": `${SITE}/#website`, name: "FOYU", url: `${SITE}/`, publisher: { "@id": `${SITE}/#org` } };
 

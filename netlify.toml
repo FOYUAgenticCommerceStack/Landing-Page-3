@@ -149,20 +149,6 @@
   status = 200
   force = true
 
-# Answer pages and About (built by scripts/build-learn.mjs). /learn is both learn.html and the learn/ folder,
-# so force the file: without this Netlify would 301 /learn to /learn/.
-[[redirects]]
-  from = "/learn"
-  to = "/learn.html"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/about"
-  to = "/about.html"
-  status = 200
-  force = true
-
 # Docs: overview, MCP setup guide and API reference (static pages in docs/, shared docs.css and docs.js).
 [[redirects]]
   from = "/docs"
