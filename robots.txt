@@ -1,0 +1,72 @@
+# foyu.ai robots.txt
+# FOYU welcomes search engines, AI assistants and AI agents. Read anything public.
+# The apps (/app/, /merchants/app/, /partners/app/, /developers/app/) and the API sit behind sign-in, so they are left out.
+# Agents that want to act should use the MCP servers instead of the web pages:
+#   Shoppers https://foyu.ai/mcp  Merchants https://foyu.ai/merchants/mcp
+#   Partners https://foyu.ai/partners/mcp  Developers https://foyu.ai/developers/mcp
+# Notes for AI agents: https://foyu.ai/llms.txt   API: https://foyu.ai/api/v1/openapi.json
+
+# Search engines
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: DuckDuckBot
+Allow: /api/v1/openapi.json
+Allow: /
+Disallow: /app/
+Disallow: /merchants/app/
+Disallow: /partners/app/
+Disallow: /developers/app/
+Disallow: /api/
+Disallow: /assets/
+Disallow: /gallery
+
+# AI search and answers: may read and cite foyu.ai
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: MistralAI-User
+Allow: /api/v1/openapi.json
+Allow: /
+Disallow: /app/
+Disallow: /merchants/app/
+Disallow: /partners/app/
+Disallow: /developers/app/
+Disallow: /api/
+Disallow: /assets/
+Disallow: /gallery
+
+# AI model training: allowed, so assistants learn what FOYU is
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: Amazonbot
+Allow: /api/v1/openapi.json
+Allow: /
+Disallow: /app/
+Disallow: /merchants/app/
+Disallow: /partners/app/
+Disallow: /developers/app/
+Disallow: /api/
+Disallow: /assets/
+Disallow: /gallery
+
+# Everyone else
+User-agent: *
+Allow: /api/v1/openapi.json
+Allow: /
+Disallow: /app/
+Disallow: /merchants/app/
+Disallow: /partners/app/
+Disallow: /developers/app/
+Disallow: /api/
+Disallow: /assets/
+Disallow: /gallery
+
+Sitemap: https://foyu.ai/sitemap.xml
