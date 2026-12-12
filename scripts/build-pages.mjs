@@ -66,9 +66,10 @@ for (const [aud, page] of Object.entries(seo.pages)) {
     `<link rel="alternate" type="text/plain" title="Notes for AI agents" href="/llms.txt">`,
     `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`,
   ].join("\n");
+  // Drop the shell's own description first: head carries this page's, and must survive.
   let html = shell
-    .replace(/<title>[\s\S]*?<\/title>/, head)
-    .replace(/<meta name="description"[^>]*>\n?/, "");
+    .replace(/<meta name="description"[^>]*>\n?/, "")
+    .replace(/<title>[\s\S]*?<\/title>/, head);
   // Pre-draw the containers the page script fills (it replaces them on load).
   for (const [id, inner] of Object.entries(snap.html)) {
     const re = new RegExp(`(<([a-z]+)[^>]*\\bid="${id}"[^>]*>)(</\\2>)`);

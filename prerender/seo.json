@@ -15,7 +15,7 @@
   },
   "par": {
    "path": "/partners",
-   "title": "FOYU for Partners | Agentic Mini-Program for Banks, Telcos and Marketplaces",
+   "title": "FOYU for Partners | Bring Agentic Commerce to Your Customers",
    "description": "Keep your customers when agents shop. FOYU's Agentic Mini-Program puts a shopping agent inside your app, Embedded or Hosted, with your brand, your rules and your customer relationship.",
    "app": {"@type": "SoftwareApplication", "name": "FOYU Agentic Mini-Program", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://foyu.ai/partners/app/"}
   },
