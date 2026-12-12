@@ -1,6 +1,7 @@
 // Netlify build step (no dependencies, Node 22). Turns the one-file site into pages that search engines and AI
 // crawlers can read without running JavaScript:
-//  1. index.html, merchants/index.html, partners/index.html, developers/index.html: each with its own title,
+//  1. index.html, merchants.html, partners.html, developers.html (files, not folders, so /merchants is served
+//     without a redirect to /merchants/): each with its own title,
 //     description, canonical link, social card and structured data (schema.org JSON-LD, FAQPage included),
 //     and the page's text pre-drawn from prerender/snapshots.json (the page script redraws it on load).
 //  2. The big inline script and styles move to /site/*.<hash>.js|css so every page shares one cached copy.
@@ -74,8 +75,7 @@ for (const [aud, page] of Object.entries(seo.pages)) {
     if (!re.test(html)) throw new Error(`slot #${id} not found or not empty in index.html`);
     html = html.replace(re, (_, open, tag, close) => open + inner + close);
   }
-  const out = page.path === "/" ? "index.html" : join(page.path.slice(1), "index.html");
-  mkdirSync(join(root, page.path), { recursive: true });
+  const out = page.path === "/" ? "index.html" : `${page.path.slice(1)}.html`;
   writeFileSync(join(root, out), html);
   console.log(`${out}: ${(html.length / 1024).toFixed(0)} KB, ${snap.faq.length} FAQs`);
 }
