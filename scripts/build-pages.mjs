@@ -20,12 +20,12 @@ const hash = (s) => createHash("sha256").update(s).digest("hex").slice(0, 10);
 
 // 1. Move the large inline blocks out (only those over 20 KB; the small head and favicon scripts stay inline).
 mkdirSync(join(root, "site"), { recursive: true });
-let shell = src.replace(/<script>([\s\S]*?)<\/script>/g, (all, body) => {
+let shell = src.replace(/<script>([\s\S]*?)<\/script\s*>/gi, (all, body) => {
   if (body.length < 20000) return all;
   const name = `site/app.${hash(body)}.js`;
   writeFileSync(join(root, name), body);
   return `<script src="/${name}"></script>`;
-}).replace(/<style>([\s\S]*?)<\/style>/g, (all, body) => {
+}).replace(/<style>([\s\S]*?)<\/style\s*>/gi, (all, body) => {
   if (body.length < 20000) return all;
   const name = `site/site.${hash(body)}.css`;
   writeFileSync(join(root, name), body);
