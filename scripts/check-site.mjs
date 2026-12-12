@@ -31,7 +31,8 @@ for (const h of ["X-Content-Type-Options", "Referrer-Policy"]) if (!toml.include
 const redirectFrom = (path) => froms.some((f) => f === path || (f.endsWith("/*") && path.startsWith(f.slice(0, -1))) || (f.endsWith("*") && path.startsWith(f.slice(0, -1))));
 
 // pages
-const pages = files.filter((f) => f.endsWith(".html"));
+// Search engine ownership files (google<id>.html) are plain tokens, not pages.
+const pages = files.filter((f) => f.endsWith(".html") && !/(^|\/)google[0-9a-f]+\.html$/.test(f));
 for (const page of pages) {
   const html = readFileSync(page, "utf8");
   const name = rel(page);
