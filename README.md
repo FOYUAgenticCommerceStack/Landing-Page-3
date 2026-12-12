@@ -34,6 +34,19 @@
 | [`llms.txt`](llms.txt), [`.well-known/`](.well-known) | Notes for AI agents and well-known files |
 | [`netlify.toml`](netlify.toml) | Redirects, proxies and security headers |
 
+## How search engines and AI agents read the site
+
+The site is one page script, so crawlers that do not run JavaScript would see nothing. Netlify therefore runs a small build:
+
+| File | What it does |
+|---|---|
+| [`scripts/build-pages.mjs`](scripts/build-pages.mjs) | Netlify build step. Writes `/`, `/merchants`, `/partners`, `/developers` with their own title, description, canonical, social card, schema.org data (FAQPage included) and the page text pre-drawn; moves the big script and styles to cached `/site/` files; writes `llms-full.txt` |
+| [`prerender/snapshots.json`](prerender) | The pre-drawn text, refreshed by [`prerender.yml`](.github/workflows/prerender.yml) whenever `index.html` changes |
+| [`prerender/seo.json`](prerender/seo.json) | Titles and descriptions per audience |
+| [`robots.txt`](robots.txt), [`sitemap.xml`](sitemap.xml) | Search and AI crawlers welcome; apps and API left out |
+| [`llms.txt`](llms.txt) | Notes for AI agents: the four MCP servers, the API, policies |
+| [`.well-known/mcp/`](.well-known/mcp) | MCP server cards, served at each MCP address + `/server-card` |
+
 ## How the addresses fit together
 
 ```mermaid

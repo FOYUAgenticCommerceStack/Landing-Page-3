@@ -1,13 +1,46 @@
 # Static site: no build step. Netlify serves the repository root as-is.
 [build]
   publish = "."
-  command = ""
+  # Writes the pre-drawn audience pages and the shared /site/ files (scripts/build-pages.mjs, no dependencies).
+  command = "node scripts/build-pages.mjs"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 # Pages: always revalidate so a new push shows up straight away.
 [[headers]]
   for = "/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# Shared site script and styles: names carry a content hash, so they can be cached for a year.
+[[headers]]
+  for = "/site/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/llms*.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/.well-known/mcp/*"
+  [headers.values]
+    Content-Type = "application/json"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"
 
 # Media: cache for a day in browsers and at the edge.
 [[headers]]
@@ -80,6 +113,31 @@
 [[redirects]]
   from = "/developers/mcp"
   to = "https://foyu-poc-web.vercel.app/developers/mcp"
+  status = 200
+  force = true
+
+# MCP server cards (MCP SEP-2127): each server describes itself at its address + /server-card.
+[[redirects]]
+  from = "/mcp/server-card"
+  to = "/.well-known/mcp/shoppers.json"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/merchants/mcp/server-card"
+  to = "/.well-known/mcp/merchants.json"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/partners/mcp/server-card"
+  to = "/.well-known/mcp/partners.json"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/developers/mcp/server-card"
+  to = "/.well-known/mcp/developers.json"
   status = 200
   force = true
 
@@ -226,82 +284,82 @@
 
 [[redirects]]
   from = "/merchants/how-it-works"
-  to = "/index.html"
+  to = "/merchants/index.html"
   status = 200
 
 [[redirects]]
   from = "/merchants/why-sell-to-agents"
-  to = "/index.html"
+  to = "/merchants/index.html"
   status = 200
 
 [[redirects]]
   from = "/merchants/agentic-mini-store"
-  to = "/index.html"
+  to = "/merchants/index.html"
   status = 200
 
 [[redirects]]
   from = "/merchants/faq"
-  to = "/index.html"
+  to = "/merchants/index.html"
   status = 200
 
 [[redirects]]
   from = "/merchants/join"
-  to = "/index.html"
+  to = "/merchants/index.html"
   status = 200
 
 [[redirects]]
   from = "/partners/how-it-works"
-  to = "/index.html"
+  to = "/partners/index.html"
   status = 200
 
 [[redirects]]
   from = "/partners/keep-your-customers"
-  to = "/index.html"
+  to = "/partners/index.html"
   status = 200
 
 [[redirects]]
   from = "/partners/agentic-mini-program"
-  to = "/index.html"
+  to = "/partners/index.html"
   status = 200
 
 [[redirects]]
   from = "/partners/faq"
-  to = "/index.html"
+  to = "/partners/index.html"
   status = 200
 
 [[redirects]]
   from = "/partners/contact"
-  to = "/index.html"
+  to = "/partners/index.html"
   status = 200
 
 [[redirects]]
   from = "/developers/how-it-works"
-  to = "/index.html"
+  to = "/developers/index.html"
   status = 200
 
 [[redirects]]
   from = "/developers/why-build"
-  to = "/index.html"
+  to = "/developers/index.html"
   status = 200
 
 [[redirects]]
   from = "/developers/agentic-dev-platform"
-  to = "/index.html"
+  to = "/developers/index.html"
   status = 200
 
 [[redirects]]
   from = "/developers/tools"
-  to = "/index.html"
+  to = "/developers/index.html"
   status = 200
 
 [[redirects]]
   from = "/developers/faq"
-  to = "/index.html"
+  to = "/developers/index.html"
   status = 200
 
 [[redirects]]
   from = "/developers/register-interest"
-  to = "/index.html"
+  to = "/developers/index.html"
   status = 200
 
 # Earlier section addresses move permanently to the new ones, so shared links keep working.
@@ -569,17 +627,17 @@
 # Persona web addresses: each serves the one-page site, which opens that persona's hero.
 [[redirects]]
   from = "/merchants"
-  to = "/index.html"
+  to = "/merchants/index.html"
   status = 200
 
 [[redirects]]
   from = "/partners"
-  to = "/index.html"
+  to = "/partners/index.html"
   status = 200
 
 [[redirects]]
   from = "/developers"
-  to = "/index.html"
+  to = "/developers/index.html"
   status = 200
 
 # Singular spellings and campaign shortcuts forward to the main addresses.

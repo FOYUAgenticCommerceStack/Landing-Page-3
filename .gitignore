@@ -1,0 +1,6 @@
+# Written by the Netlify build (scripts/build-pages.mjs)
+/merchants/
+/partners/
+/developers/
+/site/
+/llms-full.txt

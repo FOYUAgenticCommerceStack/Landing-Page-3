@@ -1,0 +1,29 @@
+{
+ "name": "ai.foyu/shoppers",
+ "title": "FOYU for shoppers",
+ "version": "1.0.0",
+ "description": "Find products and place orders that FOYU's policy engine checks against limits the shopper signed with their passkey. The shopper approves anything outside those limits in the FOYU app.",
+ "websiteUrl": "https://foyu.ai/docs/mcp",
+ "icons": [
+  {
+   "src": "https://foyu.ai/docs/assets/brand/logo-512.png",
+   "mimeType": "image/png",
+   "sizes": [
+    "512x512"
+   ]
+  }
+ ],
+ "remotes": [
+  {
+   "type": "streamable-http",
+   "url": "https://foyu.ai/mcp"
+  }
+ ],
+ "_meta": {
+  "ai.foyu/auth": {
+   "type": "oauth2.1",
+   "signIn": "passkey",
+   "protectedResource": "https://foyu.ai/.well-known/oauth-protected-resource/mcp"
+  }
+ }
+}
