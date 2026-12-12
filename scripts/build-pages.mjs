@@ -36,7 +36,11 @@ let shell = src.replace(/<script>([\s\S]*?)<\/script\s*>/gi, (all, body) => {
 const org = {
   "@type": "Organization", "@id": `${SITE}/#org`, name: "FOYU", url: `${SITE}/`,
   logo: `${SITE}/docs/assets/brand/logo-512.png`,
+  description: "FOYU is an agentic commerce stack: a shopping agent that buys only inside limits a person signs with a passkey, Agentic Mini-Stores for merchants, Agentic Mini-Programs for banks, telcos and platforms, and a platform for developers who build commerce agents.",
+  slogan: "The Shopping Agent on Your Side",
+  knowsAbout: ["Agentic commerce", "AI shopping agents", "Model Context Protocol", "Agent safety", "Payment mandates"],
   sameAs: ["https://github.com/FOYUAgenticCommerceStack"],
+  subjectOf: { "@type": "WebPage", url: `${SITE}/about` },
 };
 const website = { "@type": "WebSite", "@id": `${SITE}/#website`, name: "FOYU", url: `${SITE}/`, publisher: { "@id": `${SITE}/#org` } };
 

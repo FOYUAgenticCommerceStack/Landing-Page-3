@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How Do I Connect an AI Assistant to Shop with MCP? | FOYU</title>
+<meta name="description" content="Connect an MCP-capable AI assistant to FOYU's MCP server, sign in with your passkey, and it can find products and place orders inside your signed limits. Steps for Claude and others.">
+<link rel="canonical" href="https://foyu.ai/learn/connect-an-ai-assistant-with-mcp">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="article"><meta property="og:site_name" content="FOYU"><meta property="og:locale" content="en_SG">
+<meta property="og:title" content="How Do I Connect an AI Assistant to Shop with MCP? | FOYU"><meta property="og:description" content="Connect an MCP-capable AI assistant to FOYU's MCP server, sign in with your passkey, and it can find products and place orders inside your signed limits. Steps for Claude and others.">
+<meta property="og:url" content="https://foyu.ai/learn/connect-an-ai-assistant-with-mcp"><meta property="og:image" content="https://foyu.ai/media/og/dev.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:modified_time" content="2026-12-12">
+<link rel="alternate" type="text/plain" title="Notes for AI agents" href="/llms.txt">
+<link rel="icon" type="image/svg+xml" href="/media/favicon/harbour.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
+<style>:root{--pri:#004466;--acc:#8A67C2;--ink:#0F2A3A;--body:#34505F;--muted:#566A76;--line:#DCE2E4;--paper:#FFFEFC;--tint:#ECF3F6;--grad:linear-gradient(135deg,#004466 0%,#8A67C2 55%,#F2925C 100%)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--pri)}:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:10px;z-index:9}.skip:focus{left:12px}
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+.bar{max-width:1080px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.home{display:flex;align-items:center}.home img{display:block;height:26px;width:auto}
+nav.top ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}nav.top a{color:var(--body);text-decoration:none;font-weight:550;font-size:15px}nav.top a[aria-current]{color:var(--pri)}
+main{max-width:780px;margin:0 auto;padding:28px 20px 56px}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 18px;padding:0;font-size:14px;color:var(--muted)}.crumbs li+li::before{content:"/";margin-right:6px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h2{font-size:24px;line-height:1.25;margin:40px 0 10px;letter-spacing:-.01em}
+.answer{font-size:19px;color:var(--ink);background:var(--tint);border-left:4px solid var(--pri);padding:16px 18px;border-radius:0 12px 12px 0;margin:0 0 10px}
+.meta{font-size:14px;color:var(--muted);margin:0 0 8px}
+p{color:var(--body);margin:0 0 14px}
+.tscroll{overflow-x:auto;margin:6px 0 18px}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+caption{text-align:left;font-weight:600;color:var(--ink);padding:0 0 8px}
+th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--body)}
+thead th{color:var(--ink);font-weight:650;font-size:14px;border-bottom:1.5px solid var(--ink)}tbody th{color:var(--ink);font-weight:600}
+td.us{color:var(--ink);font-weight:550}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;color:var(--ink)}details p{margin:10px 0 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;list-style:none;padding:0;margin:8px 0 18px}
+.facts li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--body);font-size:15px}.facts b{display:block;font-size:30px;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cards{list-style:none;padding:0;margin:8px 0;display:grid;gap:12px}
+.cards a{display:block;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink);font-weight:600}.cards a span{display:block;color:var(--body);font-weight:400;font-size:15px;margin-top:4px}
+.cards a:hover{border-color:var(--pri)}
+.btn{display:inline-block;background:var(--pri);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px;margin:6px 10px 6px 0}.btn.ghost{background:none;color:var(--pri);border:1.5px solid var(--pri)}
+.more{font-weight:600}
+.cta{margin-top:44px;padding:22px;border-radius:16px;background:var(--tint)}.cta h2{margin-top:0}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}footer .bar{padding-top:18px;padding-bottom:28px;align-items:flex-start;gap:28px}
+@media (max-width:700px){header .bar{gap:6px;padding-top:12px}nav.top{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}nav.top ul{flex-wrap:nowrap;gap:16px;padding:4px 0 12px}nav.top a{white-space:nowrap}.answer{font-size:17px;padding:14px 16px}main{padding-top:18px}}
+footer b{display:block;color:var(--ink);margin-bottom:6px}footer ul{list-style:none;margin:0;padding:0}footer li{margin:4px 0}footer a{color:var(--body);text-decoration:none}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://foyu.ai/#org","name":"FOYU","url":"https://foyu.ai/","logo":"https://foyu.ai/docs/assets/brand/logo-512.png"},{"@type":"Article","@id":"https://foyu.ai/learn/connect-an-ai-assistant-with-mcp#article","headline":"How do I connect an AI assistant to shop with MCP?","description":"Connect an MCP-capable AI assistant to FOYU's MCP server, sign in with your passkey, and it can find products and place orders inside your signed limits. Steps for Claude and others.","url":"https://foyu.ai/learn/connect-an-ai-assistant-with-mcp","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"en","author":{"@id":"https://foyu.ai/#org"},"publisher":{"@id":"https://foyu.ai/#org"},"mainEntityOfPage":"https://foyu.ai/learn/connect-an-ai-assistant-with-mcp","image":"https://foyu.ai/media/og/dev.jpg","speakable":{"@type":"SpeakableSpecification","cssSelector":[".answer"]}},{"@type":"FAQPage","@id":"https://foyu.ai/learn/connect-an-ai-assistant-with-mcp#faq","url":"https://foyu.ai/learn/connect-an-ai-assistant-with-mcp","mainEntity":[{"@type":"Question","name":"How do I connect an AI assistant to shop with MCP?","acceptedAnswer":{"@type":"Answer","text":"Add FOYU's MCP server address to your assistant, sign in with your passkey, and the assistant can find products and place orders inside your signed limits. Shoppers use foyu.ai/mcp; merchants, partners and developers each have their own server. Sign-in uses OAuth 2.1, and FOYU's policy engine still decides every order."}},{"@type":"Question","name":"Which FOYU MCP server should I use?","acceptedAnswer":{"@type":"Answer","text":"Pick the server for your role. Each one only offers the tools that role may use, so a shopper's assistant can never change a store's prices and a merchant's assistant can never approve a shopper's order. Server cards describing every tool sit at each address plus /server-card."}},{"@type":"Question","name":"How do I add FOYU to Claude?","acceptedAnswer":{"@type":"Answer","text":"In Claude, open Settings, then Connectors, choose Add custom connector and paste the server address for your role, for example https://foyu.ai/developers/mcp. Claude opens FOYU's sign-in, where you confirm with your passkey. The full steps for Claude, Claude Code and other assistants are in the FOYU docs."}},{"@type":"Question","name":"Can I try the tools without an account?","acceptedAnswer":{"@type":"Answer","text":"Yes, for reading. The developer server offers search_docs, get_api_reference, sandbox_search and check_agent_manifest without an account at foyu.ai/developers/mcp?tools=search_docs,get_api_reference,sandbox_search,check_agent_manifest. Placing orders and changing a store need an invited account and a passkey."}},{"@type":"Question","name":"Is there an API and SDK as well as MCP?","acceptedAnswer":{"@type":"Answer","text":"Yes. FOYU has a REST API described in OpenAPI 3.1 at foyu.ai/api/v1/openapi.json. TypeScript and Python clients, the data contracts, the FOYU Agent Spec and examples are published under the Apache 2.0 licence on GitHub at github.com/FOYUAgenticCommerceStack."}},{"@type":"Question","name":"Can my assistant approve an order for me?","acceptedAnswer":{"@type":"Answer","text":"No. An assistant can find products and ask for an order. FOYU's policy engine decides it against your signed limits, and when your yes is needed you give it in the FOYU app with your passkey. No assistant can say yes for you."}},{"@type":"Question","name":"Which agent protocols does FOYU support?","acceptedAnswer":{"@type":"Answer","text":"Today: MCP for assistants and a REST API with an OpenAPI 3.1 description for your own code. Other agent protocols will be listed in the docs when they are supported, not before."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FOYU","item":"https://foyu.ai/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://foyu.ai/learn"},{"@type":"ListItem","position":3,"name":"How do I connect an AI assistant to shop with MCP?","item":"https://foyu.ai/learn/connect-an-ai-assistant-with-mcp"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="home" href="/" aria-label="FOYU home"><img src="/brand/wordmark_Harbour.png" alt="FOYU" width="92" height="26"></a>
+<nav class="top" aria-label="Main"><ul><li><a href="/">Shoppers</a></li><li><a href="/merchants">Merchants</a></li><li><a href="/partners">Partners</a></li><li><a href="/developers">Developers</a></li><li><a href="/learn" aria-current="page">Learn</a></li><li><a href="/docs">Docs</a></li><li><a href="/about">About</a></li></ul></nav></div></header>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">FOYU</a></li><li><a href="/learn">Learn</a></li><li aria-current="page">How do I connect an AI assistant to shop with MCP?</li></ol></nav>
+<article>
+<h1>How do I connect an AI assistant to shop with MCP?</h1>
+<p class="answer">Add FOYU's MCP server address to your assistant, sign in with your passkey, and the assistant can find products and place orders inside your signed limits. Shoppers use foyu.ai/mcp; merchants, partners and developers each have their own server. Sign-in uses OAuth 2.1, and FOYU's policy engine still decides every order.</p>
+<p class="meta">By FOYU · Updated <time datetime="2026-12-12">12 December 2026</time></p>
+<h2 id="q1">Which FOYU MCP server should I use?</h2>
+<p>Pick the server for your role. Each one only offers the tools that role may use, so a shopper's assistant can never change a store's prices and a merchant's assistant can never approve a shopper's order. Server cards describing every tool sit at each address plus /server-card.</p>
+<div class="tscroll"><table><thead><tr><th scope="col"><span hidden>Topic</span></th><th scope="col">Address</th><th scope="col">What it can do</th></tr></thead><tbody><tr><th scope="row">Shoppers</th><td>foyu.ai/mcp</td><td>Find products, place orders inside your limits, list orders, pause everything</td></tr><tr><th scope="row">Merchants</th><td>foyu.ai/merchants/mcp</td><td>Read your store, draft listings, ask your store agent, change stock and price through a signed connection</td></tr><tr><th scope="row">Partners</th><td>foyu.ai/partners/mcp</td><td>Programmes, reports in totals, releases, offers, shelf preview</td></tr><tr><th scope="row">Developers</th><td>foyu.ai/developers/mcp</td><td>Docs, API reference, sandbox, Commerce Tools, Agent Store, safety check</td></tr></tbody></table></div>
+<h2 id="q2">How do I add FOYU to Claude?</h2>
+<p>In Claude, open Settings, then Connectors, choose Add custom connector and paste the server address for your role, for example https://foyu.ai/developers/mcp. Claude opens FOYU's sign-in, where you confirm with your passkey. The full steps for Claude, Claude Code and other assistants are in the FOYU docs.</p>
+<p><a class="more" href="/docs/mcp">MCP set-up guide →</a></p>
+<h2 id="q3">Can I try the tools without an account?</h2>
+<p>Yes, for reading. The developer server offers search_docs, get_api_reference, sandbox_search and check_agent_manifest without an account at foyu.ai/developers/mcp?tools=search_docs,get_api_reference,sandbox_search,check_agent_manifest. Placing orders and changing a store need an invited account and a passkey.</p>
+<h2 id="q4">Is there an API and SDK as well as MCP?</h2>
+<p>Yes. FOYU has a REST API described in OpenAPI 3.1 at foyu.ai/api/v1/openapi.json. TypeScript and Python clients, the data contracts, the FOYU Agent Spec and examples are published under the Apache 2.0 licence on GitHub at github.com/FOYUAgenticCommerceStack.</p>
+<p><a class="more" href="/docs/api">API quickstart →</a></p>
+<h2 id="faq">Questions people also ask</h2>
+<details><summary>Can my assistant approve an order for me?</summary><p>No. An assistant can find products and ask for an order. FOYU's policy engine decides it against your signed limits, and when your yes is needed you give it in the FOYU app with your passkey. No assistant can say yes for you.</p></details>
+<details><summary>Which agent protocols does FOYU support?</summary><p>Today: MCP for assistants and a REST API with an OpenAPI 3.1 description for your own code. Other agent protocols will be listed in the docs when they are supported, not before.</p></details>
+</article>
+<section class="cta" aria-labelledby="next"><h2 id="next">Where to go next</h2><p>FOYU is in a private pilot. Join and we will invite you as each part opens.</p><a class="btn" href="/developers/register-interest">Register technical interest</a><a class="btn ghost" href="/learn">More answers</a></section>
+</main>
+<footer><div class="bar">
+<div><b>FOYU</b><ul><li><a href="/">For shoppers</a></li><li><a href="/merchants">For merchants</a></li><li><a href="/partners">For partners</a></li><li><a href="/developers">For developers</a></li></ul></div>
+<div><b>Learn</b><ul><li><a href="/learn">All answers</a></li><li><a href="/learn/compare">Compare</a></li><li><a href="/about">About FOYU</a></li></ul></div>
+<div><b>Start here</b><ul><li><a href="/docs">Docs</a></li><li><a href="/docs/mcp">MCP servers</a></li><li><a href="/docs/api">API reference</a></li><li><a href="/app/signin">Sign in</a></li></ul></div>
+<div><b>Policies</b><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/business/privacy">Business privacy</a></li><li><a href="/business/terms">Business terms</a></li></ul></div>
+</div></footer>
+</body>
+</html>
