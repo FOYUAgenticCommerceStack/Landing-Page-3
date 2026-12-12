@@ -1055,7 +1055,7 @@ const SECS=['value','how','model','resp','control','platform','story','devhub','
 function splitPath(){const p=(location.pathname.replace(/\/index\.html$/,'/').replace(/(.)\/+$/,'$1')||'/').toLowerCase();for(const k in PATHS)if(PATHS[k]===p)return {a:k,s:null};const m=p.match(/^(\/[a-z]+)?\/([a-z0-9-]+)$/);if(m){const base=m[1]||'/';for(const k in PATHS)if(PATHS[k]===base)return {a:k,s:idOf(m[2],k)}}return {a:null,s:null}}
 function fromPath(){return splitPath().a}
 function secPath(a,h){const id=(h||'').split(':')[0].replace('#',''),b=PATHS[a]||'/';return SECS.includes(id)?(b==='/'?'':b)+'/'+slugOf(id,a):b}
-function parseHash(){const m=(location.hash||'').match(RX);if(m){st={d:'a',a:m[2],p:m[3],i:'2d'};return true}const a=fromPath();if(a||location.hash===''||location.hash==='#harbour'||location.hash==='#plum'){st={d:'a',a:a||'con',p:location.hash==='#harbour'?'harbour':'plum',i:'2d'};return true}return false}
+function parseHash(){const m=(location.hash||'').match(RX);if(m){st={d:'a',a:{con:'con',mer:'mer',par:'par',dev:'dev'}[m[2]]||'con',p:m[3]==='harbour'?'harbour':'plum',i:'2d'};return true}const a=fromPath();if(a||location.hash===''||location.hash==='#harbour'||location.hash==='#plum'){st={d:'a',a:a||'con',p:location.hash==='#harbour'?'harbour':'plum',i:'2d'};return true}return false}
 const tok=()=>(fromPath()===null&&location.pathname!=='/'?location.pathname:(sec?secPath(st.a,'#'+sec):PATHS[st.a]));
 const here=()=>location.pathname+location.hash;
 function pushState(){sec=null;try{if(here()!==tok())history.pushState(st,'',tok())}catch(e){}}
